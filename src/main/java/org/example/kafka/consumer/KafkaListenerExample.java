@@ -12,9 +12,9 @@ import org.springframework.stereotype.Component;
 @Log4j2
 public class KafkaListenerExample {
 
-    @KafkaListener(topics = "topic-1,topic-2", groupId = "group-1")
+    @KafkaListener(topics = {"topic1"}, groupId = "group1")
     void listener(@Payload String payload,
-                   @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
+                  @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
         log.info("Received message [{}] from group-1, partition-{}",
                 payload,
                 partition);
