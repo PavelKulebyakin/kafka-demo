@@ -4,8 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: kafka-demo-app
-    ports:
-      - "8080:8080"
     depends_on:
       - kafka
     environment:
@@ -29,6 +27,7 @@ services:
       KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       ALLOW_PLAINTEXT_LISTENER: "yes"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
