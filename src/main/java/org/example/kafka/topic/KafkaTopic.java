@@ -12,4 +12,9 @@ public class KafkaTopic {
     public NewTopic topic1() {
         return TopicBuilder.name("topic1").build();
     }
+
+    @Bean
+    public NewTopic topic2() {
+        return TopicBuilder.name("topic2").build();
+    }
 }

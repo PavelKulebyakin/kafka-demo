@@ -15,13 +15,11 @@ public class KafkaListenerExample {
     @KafkaListener(topics = {"topic1"}, groupId = "group1")
     void listener(@Payload String payload,
                   @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
-        log.info("Received message [{}] from group-1, partition-{}",
-                payload,
-                partition);
+        log.info("Received message [{}] from group-1, partition-{}", payload, partition);
     }
 
-    @KafkaListener(topics = "topic-3", groupId = "user-group", containerFactory = "userKafkaListenerContainerFactory")
-    void listenerWithMessageConverter(User user) {
+    @KafkaListener(topics = "topic2", groupId = "user-group", containerFactory = "userKafkaListenerContainerFactory")
+    void customListener(User user) {
         log.info("Received message [{}] though MessageConverterUserListener", user);
     }
 }
