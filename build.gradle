@@ -26,9 +26,10 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-kafka'
-    implementation 'org.apache.kafka:kafka-streams'
+    implementation 'tools.jackson.core:jackson-databind:3.0.2'
+    implementation 'tools.jackson.core:jackson-core:3.0.2'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:3.0-rc5'
     compileOnly 'org.projectlombok:lombok'
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.1'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
     annotationProcessor 'org.projectlombok:lombok'
