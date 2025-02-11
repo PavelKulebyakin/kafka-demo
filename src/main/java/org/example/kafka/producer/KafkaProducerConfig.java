@@ -2,7 +2,7 @@ package org.example.kafka.producer;
 
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
-import org.example.kafka.user.User;
+import org.example.kafka.user.UserMessage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -34,7 +34,7 @@ public class KafkaProducerConfig {
     }
 
     @Bean
-    public ProducerFactory<String, User> userProducerFactory() {
+    public ProducerFactory<String, UserMessage> userProducerFactory() {
         return new DefaultKafkaProducerFactory<>(userProducerProps());
     }
 
@@ -52,7 +52,7 @@ public class KafkaProducerConfig {
     }
 
     @Bean("userKafkaTemplate")
-    public KafkaTemplate<String, User> userKafkaTemplate(ProducerFactory<String, User> producerFactory) {
+    public KafkaTemplate<String, UserMessage> userKafkaTemplate(ProducerFactory<String, UserMessage> producerFactory) {
         return new KafkaTemplate<>(producerFactory);
     }
 }

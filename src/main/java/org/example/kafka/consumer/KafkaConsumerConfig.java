@@ -3,7 +3,7 @@ package org.example.kafka.consumer;
 import lombok.extern.log4j.Log4j2;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
-import org.example.kafka.user.User;
+import org.example.kafka.user.UserMessage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -40,11 +40,11 @@ public class KafkaConsumerConfig {
     }
 
     @Bean
-    public ConsumerFactory<String, User> userConsumerFactory() {
+    public ConsumerFactory<String, UserMessage> userConsumerFactory() {
         return new DefaultKafkaConsumerFactory<>(
                 userConsumerProps(),
                 new StringDeserializer(),
-                new JacksonJsonDeserializer<>(User.class, false));
+                new JacksonJsonDeserializer<>(UserMessage.class, false));
     }
 
     private Map<String, Object> userConsumerProps() {
@@ -65,9 +65,9 @@ public class KafkaConsumerConfig {
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, User>
-            userKafkaListenerContainerFactory(ConsumerFactory<String, User> userConsumerFactory) {
-        ConcurrentKafkaListenerContainerFactory<String, User> factory =
+    public ConcurrentKafkaListenerContainerFactory<String, UserMessage>
+            userKafkaListenerContainerFactory(ConsumerFactory<String, UserMessage> userConsumerFactory) {
+        ConcurrentKafkaListenerContainerFactory<String, UserMessage> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(userConsumerFactory);
         return factory;

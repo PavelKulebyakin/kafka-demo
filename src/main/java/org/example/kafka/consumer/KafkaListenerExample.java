@@ -1,7 +1,7 @@
 package org.example.kafka.consumer;
 
 import lombok.extern.log4j.Log4j2;
-import org.example.kafka.user.User;
+import org.example.kafka.user.UserMessage;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
@@ -15,11 +15,11 @@ public class KafkaListenerExample {
     @KafkaListener(topics = {"topic1"}, groupId = "group1")
     void listener(@Payload String payload,
                   @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
-        log.info("Received message [{}] from group-1, partition-{}", payload, partition);
+        log.info("Received payload [{}] from group-1, partition-{}", payload, partition);
     }
 
     @KafkaListener(topics = "topic2", groupId = "user-group", containerFactory = "userKafkaListenerContainerFactory")
-    void customListener(User user) {
-        log.info("Received message [{}] though MessageConverterUserListener", user);
+    void customListener(UserMessage user) {
+        log.info("Received payload [{}] though user listener", user);
     }
 }
