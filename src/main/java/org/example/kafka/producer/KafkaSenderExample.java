@@ -1,23 +1,39 @@
 package org.example.kafka.producer;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.example.kafka.user.User;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
+import java.util.concurrent.CompletableFuture;
+
 @Component
-@RequiredArgsConstructor
 @Log4j2
 public class KafkaSenderExample {
 
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final KafkaTemplate<String, User> userKafkaTemplate;
 
+    public KafkaSenderExample(@Qualifier("stringKafkaTemplate") KafkaTemplate<String, String> kafkaTemplate,
+                              @Qualifier("userKafkaTemplate") KafkaTemplate<String, User> userKafkaTemplate) {
+        this.kafkaTemplate = kafkaTemplate;
+        this.userKafkaTemplate = userKafkaTemplate;
+    }
+
     public void send(String topicName, String message) {
-        log.info("Sending message: {}", message);
-        kafkaTemplate.send(topicName, message);
+        final ProducerRecord<String, String> record = new ProducerRecord<>(topicName, message);
+        log.info("Sending message: {} to the topic {}", message, topicName);
+        CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(record);
+        future.whenComplete((r, e) -> {
+            if (e != null) {
+                log.error("Error while sending message", e);
+            } else {
+                log.debug("Message sent successfully");
+            }
+        });
     }
 
     public void sendCustomMessage(String topicName, User user) {
