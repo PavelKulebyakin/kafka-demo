@@ -1,8 +1,8 @@
 package org.example.kafka.generator;
 
 import lombok.RequiredArgsConstructor;
+import org.example.kafka.producer.KafkaSenderExample;
 import org.example.kafka.user.User;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -11,15 +11,14 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class MessageGeneratorService {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
-    private final KafkaTemplate<String, User> userKafkaTemplate;
+    private final KafkaSenderExample kafkaSenderExample;
 
     public void sendMessage(String topicName, String message) {
-        kafkaTemplate.send(topicName, message);
+        kafkaSenderExample.send(topicName, message);
     }
 
     public void sendCustomMessage(String topicName, User user) {
-        userKafkaTemplate.send(topicName, user);
+        kafkaSenderExample.sendCustomMessage(topicName, user);
     }
 
     @Scheduled(fixedRate = 2000)
